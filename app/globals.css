@@ -770,62 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #a33f69;
-  --dark: #542c45;
-  --background: #fffafa;
-  --ink: #452738;
-  --surface: #f9e5ec;
-  --muted: #775167;
-  --button-text: #fff;
-}
-.petday {
-  --button-radius: 28px;
-  --image-radius: 36px 36px 36px 4px;
-  --card-radius: 24px;
-  --icon-radius: 50%;
-  --card-bg: #fff;
-}
-.petday-hero {
-  background: #f9e5ec;
-}
-.petday-hero .hero-inner {
-  gap: clamp(2rem, 5vw, 5rem);
-  grid-template-columns: 0.9fr 1fr;
-}
-.petday-hero .photo {
-  box-shadow: 14px 14px 0 #f9d166;
-  margin: 0 14px 14px 0;
-}
-.petday h1 {
-  font-weight: 850;
-  letter-spacing: -0.07em;
-}
-.petday-band {
-  background: #ffe8a4;
-}
-.petday .offer-card {
-  border: 2px solid #f2dce5;
-}
-.petday .offer-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-@media (max-width: 700px) {
-  .petday .offer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -845,18 +807,130 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
-@media (max-width: 700px) {
-  .petday .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    min-height: 0;
-  }
-}
+/* PetDay — dia ensolarado: coral e amarelo-sol, Unbounded, sol com raios. */
+:root { --primary: #c9381f; --dark: #3a1208; --background: #fff8e8; --ink: #3a1208; --surface: #ffe49a; --muted: #6b3b2c; --button-text: #fff; --sol: #ffc82e; }
+.petday { --button-radius: 999px; --image-radius: 50%; --card-radius: 28px; --icon-radius: 50%; --footer-bg: #3a1208; --card-bg: #fff; }
+.petday h1, .petday h2, .petday h3, .petday .brand strong { font-family: var(--serif), "Arial Black", sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+.petday h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 1.02; max-width: 12ch; }
+.petday h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.08; }
+.petday h3 { font-size: 1.15rem; }
+.petday .eyebrow { width: fit-content; background: var(--ink); color: var(--sol); padding: .3rem .9rem; border-radius: 999px; letter-spacing: .08em; }
+.petday .btn { font-weight: 700; }
+.petday .btn-secondary { border: 2px solid var(--ink); color: var(--ink); }
+.petday .btn-secondary:hover { background: var(--ink); color: #fff; }
+.petday .demo-notice { background: #260b04; }
+.petday header { background: var(--background); border-bottom: 0; }
+.petday .brand-mark { border-radius: 50%; background: var(--sol); color: var(--ink); font-family: var(--serif); }
+.petday nav a[aria-current="page"], .petday nav a:hover { border-color: var(--sol); }
+.petday-hero { background: var(--sol); position: relative; overflow: hidden; --muted: #3a1208; }
+.petday-hero::before { content: ""; position: absolute; right: -14%; top: 50%; width: 80vmin; height: 80vmin; transform: translateY(-50%); border-radius: 50%; background: repeating-conic-gradient(#ffd75e 0 7.5deg, transparent 7.5deg 15deg); }
+.petday-hero .hero-inner { position: relative; }
+.petday-hero .hero-description { color: var(--ink); }
+.petday-hero .eyebrow { background: var(--ink); color: var(--sol); }
+.petday-hero .photo { box-shadow: 0 0 0 10px #fff, 0 0 0 16px var(--primary); margin: 16px; aspect-ratio: 1; }
+.petday-hero .photo img { height: 100%; width: 100%; object-fit: cover; }
+.petday-hero .photo figcaption { left: 16%; right: 16%; bottom: 8%; border-radius: 999px; }
+.petday .offer-card { border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--sol); padding: 1.8rem 1.5rem 1.5rem; }
+.petday .offer-icon { background: var(--sol); color: var(--ink); }
+.petday .offer-card .tag { color: var(--primary); font-weight: 700; }
+.petday .editorial { border-top: 4px solid var(--sol); }
+.petday-band { background: #c9381f; --ink: #fff; --muted: #fff; --primary: #fff; --button-text: #3a1208; color: #fff; text-align: center; }
+.petday-band .btn { background: var(--sol); color: #3a1208; }
+.petday .process { background: var(--surface); }
+.petday .steps { counter-reset: passo; }
+.petday .steps li { counter-increment: passo; background: #fff; border: 2px solid var(--ink); border-radius: 28px; padding: 1.4rem; }
+.petday .steps .step-icon { display: none; }
+.petday .steps li::before { content: counter(passo); display: grid; place-items: center; width: 3.2rem; height: 3.2rem; margin-bottom: .8rem; background: var(--sol); border: 2px solid var(--ink); border-radius: 50%; font-family: var(--serif); font-weight: 700; }
+.petday .contact-panel { background: #3a1208; --ink: #fff8e8; --muted: #f1d9c9; --primary: #ffc82e; --button-text: #3a1208; color: #fff8e8; }
+.petday .contact-panel .btn-secondary { color: #fff8e8; border-color: #fff8e8; }
+.petday .contact-panel .btn-secondary:hover { background: #fff8e8; color: #3a1208; }
+.petday .contact-panel .location { border-left-color: rgba(255,248,232,.3); }
+.petday summary { font-family: var(--serif); font-size: 1rem; letter-spacing: -0.02em; }
+.petday details { border-bottom: 2px solid var(--ink); }
+.petday footer { border-top: 6px solid var(--sol); }
+@media (max-width: 700px) { .petday h1 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); } .petday-hero .photo { box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--primary); margin: 10px; } }

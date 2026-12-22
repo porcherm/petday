@@ -892,6 +892,31 @@ footer .btn.btn-secondary:hover {
   }
 }
 
+/* Alvos de toque de pelo menos 44px e legendas legíveis (ui-ux-pro-max: touch-target-size, readable-font-size) */
+.text-link,
+button.bare,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+summary {
+  padding-block: 0.85rem;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+.photo figcaption,
+figcaption {
+  font-size: 0.8125rem;
+}
+
 /* PetDay — dia ensolarado: coral e amarelo-sol, Unbounded, sol com raios. */
 :root { --primary: #c9381f; --dark: #3a1208; --background: #fff8e8; --ink: #3a1208; --surface: #ffe49a; --muted: #6b3b2c; --button-text: #fff; --sol: #ffc82e; }
 .petday { --button-radius: 999px; --image-radius: 50%; --card-radius: 28px; --icon-radius: 50%; --footer-bg: #3a1208; --card-bg: #fff; }

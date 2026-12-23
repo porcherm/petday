@@ -26,6 +26,18 @@ export default function Home() {
         </div>
       </section>
       <OfferGrid title="Hoje é dia de cuidar" />
+      <section className="section petday-experience">
+        <div className="wrap">
+          <p className="eyebrow">O dia do seu pet</p>
+          <h2>Transforme o banho em um momento especial.</h2>
+          <p>Consulte o serviço, confirme o horário e prepare seu pet para um dia de cuidado.</p>
+          <div className="info-stack">
+            <div><h3>Planejar</h3><p>Escolha o cuidado que você deseja consultar.</p></div>
+            <div><h3>Combinar</h3><p>Confirme valores e disponibilidade com a equipe.</p></div>
+            <div><h3>Viver</h3><p>Organize o dia para o seu pet voltar bem cuidado.</p></div>
+          </div>
+        </div>
+      </section>
       <Steps title="Planeje o dia do seu pet" />
       <section className="special-band petday-band">
         <div className="wrap">
